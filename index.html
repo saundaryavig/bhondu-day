@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Boyfriend's Day 💌</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #ffe6f0, #ffd6eb);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .container {
+      position: relative;
+      text-align: center;
+    }
+
+    /* Envelope */
+    .envelope {
+      width: 200px;
+      height: 120px;
+      background: #ffb6c1;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.5s ease;
+      margin: auto;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .envelope:before, .envelope:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 0;
+      border-style: solid;
+    }
+
+    .envelope:before {
+      border-width: 0 100px 60px 100px;
+      border-color: transparent transparent #ff99cc transparent;
+      top: -60px;
+      left: 0;
+    }
+
+    .envelope:after {
+      border-width: 60px 100px 0 100px;
+      border-color: #ff99cc transparent transparent transparent;
+      bottom: -60px;
+      left: 0;
+    }
+
+    .envelope.open {
+      transform: translateY(-50px) rotateX(20deg);
+    }
+
+    /* Letters */
+    .letter {
+      width: 180px;
+      height: 100px;
+      background: #fff0f5;
+      border: 2px solid #ff99cc;
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+      font-size: 14px;
+      color: #cc0066;
+    }
+
+    .letter.show {
+      opacity: 1;
+      transform: translateY(-130px);
+    }
+
+    .letter:nth-child(2).show {
+      transform: translateY(-260px);
+    }
+
+    .letter:nth-child(3).show {
+      transform: translateY(-390px);
+    }
+
+    /* Flower bouquet image */
+    .letter img {
+      width: 80px;
+      margin-top: 10px;
+    }
+
+    /* Cute decorative elements */
+    .decor {
+      position: absolute;
+      font-size: 30px;
+      color: #ff6699;
+      animation: float 5s infinite ease-in-out;
+    }
+
+    .heart {
+      top: 10%;
+      left: 20%;
+    }
+    .flower {
+      bottom: 15%;
+      right: 20%;
+    }
+    .bow {
+      top: 20%;
+      right: 10%;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="envelope" id="envelope"></div>
+    
+    <div class="letter" id="letter1">💌 Happy Boyfriend's Day Bhondu Billu 💌</div>
+    <div class="letter" id="letter2">You make me so happy, come home soon so I can give you bhot saara mum mum 💕</div>
+    <div class="letter" id="letter3">
+      Flowers for my Bhondu 🌸<br>
+      <img src="https://i.ibb.co/7zXxC0c/bouquet.png" alt="bouquet">
+    </div>
+
+    <!-- Cute deco -->
+    <div class="decor heart">❤️</div>
+    <div class="decor flower">🌸</div>
+    <div class="decor bow">🎀</div>
+  </div>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const letters = [document.getElementById('letter1'), document.getElementById('letter2'), document.getElementById('letter3')];
+
+    envelope.addEventListener('click', () => {
+      envelope.classList.add('open');
+      letters.forEach((letter, i) => {
+        setTimeout(() => {
+          letter.classList.add('show');
+        }, i * 1000);
+      });
+    });
+  </script>
+</body>
+</html>
